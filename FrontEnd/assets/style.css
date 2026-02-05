@@ -209,7 +209,16 @@ footer nav ul {
 	font-family: 'Syne';
 }
 
-.button_click{
+.button_filter:focus{
+	min-width: 100px;
+	height: 37px;
+	border-color: #1D6154;
+	border-width: 1px;
+	border-radius: 60px;
 	background-color: #1D6154;
 	color: white;
+	font-weight: 700;
+	font-size: 16px;
+	font-style: bold;
+	font-family: 'Syne';
 }
