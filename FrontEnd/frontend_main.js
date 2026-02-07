@@ -1,6 +1,6 @@
 
 button_filter();
-récuperer_carte(2);
+récuperer_carte(0);// METTRE à 0
 
 async function récuperer_carte(idbutton) {
     const works_response = await fetch("http://localhost:5678/api/works"); // lier l'API
