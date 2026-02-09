@@ -186,6 +186,27 @@ footer nav ul {
 	margin: 2em
 }
 
+
+a {
+	  text-decoration: none;
+	  color: black;
+
+}
+
+a:hover {
+	color: #B1663C;
+
+}
+
+.button_activated{
+	font-weight: bold;
+
+}
+
+.button_activated:hover{
+	color : initial;  /* empêche le changement de couleur*/
+
+}
 /*Bouton filtre*/
 
 .filter_list {
@@ -288,6 +309,8 @@ footer nav ul {
 }
 
 
-
+#login .mdp{
+	text-decoration: underline;
+}
 
 

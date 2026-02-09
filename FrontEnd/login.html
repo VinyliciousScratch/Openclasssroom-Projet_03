@@ -18,23 +18,23 @@
 		<ul>
 			<li>projets</li>
 			<li>contact</li>
-			<li>login</li>
+			<li class="button_activated">login</li>
 			<li><img src="./assets/icons/instagram.png" alt="Instagram"></li>
 		</ul>
 	</nav>
 </header>
-</html>
+
 <main>
 	<section id="login">
 		<h2>Log in</h2>
-		<form action="#" method="post"> <!--action= où envoyer le contenu-->
-			<label for="E-mail">E-mail</label>
-			<input type="email" name="email" id="E-mail">
+		<form action="#" method ="post" id = "loginForm" onsubmit="send_login(event)" > <!--action= où envoyer le contenu-->
+			<label for="email">E-mail</label>
+			<input type="email" name="email" id="email">
 			<label for="password">Mot de passe</label>
 			<input type="password" name="password" id="password">
 			<input type="submit" value="Se connecter">
 		</form>
-		<a href="#">Mot de passe oublié ?</a>
+		<a href="#" class="mdp">Mot de passe oublié ?</a>
 	</section>
 </main>
 <footer>
@@ -45,3 +45,4 @@
 	</nav>
 </footer>
 </body>
+</html>
