@@ -230,13 +230,14 @@ a:hover {
 	font-family: 'Syne';
 }
 
-.button_filter:focus{
+.button_filter.active{
 	min-width: 100px;
 	height: 37px;
 	border-color: #1D6154;
 	border-width: 1px;
 	border-radius: 60px;
 	background-color: #1D6154;
+	outline: none;
 	color: white;
 	font-weight: 700;
 	font-size: 16px;
