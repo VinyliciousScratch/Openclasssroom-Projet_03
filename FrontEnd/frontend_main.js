@@ -1,6 +1,8 @@
 
     button_filter(); 
     get_card(0);
+    connection_mode();
+
 
 async function get_card(idbutton) {
     const works_response = await fetch("http://localhost:5678/api/works"); // lier l'API
@@ -23,6 +25,7 @@ async function get_card(idbutton) {
             WorkimageElement.src = card[i].imageUrl; //source de l'image 
             WorkimageElement.alt = card[i].title;//alt de l'image 
             WorkfigcaptionElement.textContent = card[i].title;// texte du figcaption
+            
 
             WorkfigureElement.appendChild(WorkimageElement);//les éléments sont rajoutés dans l'élément plus grand qui est le "figure"
             WorkfigureElement.appendChild(WorkfigcaptionElement);
@@ -77,8 +80,85 @@ async function button_filter(){
 
 
 
+function login_link(event){
+        event.preventDefault();
+        const token = localStorage.getItem("token"); 
+        if (!token) {//vérifie la présence du token
+            window.location.href = "login.html";// si rien login
+        }
+        else{// si token alors déconnexion
+            localStorage.removeItem("token");
+            window.location.href = "index.html";
+        }
+    
+    
+    
+    }
+    
+
+
+
+
+
+
 function desactiverBoutons() {
     document.querySelectorAll(".button_filter").forEach(btn => {
         btn.classList.remove("active");
     });
 }
+
+
+async function connection_mode() {
+    const token = localStorage.getItem("token"); //donne la valeur dans le répertoire
+
+    if (!token) {//vérifie la présence du token
+    console.log("Mode Consultation");// si rien
+    }
+    else{//si token
+        console.log("Mode Edition");
+        const header = document.getElementById("main-header"); //décaler le header
+        header.classList.add("padding-top");
+
+        //login en logout
+        const log_button = document.getElementById("log_button");
+        log_button.textContent ="logout";
+
+        //création de la bannière édition
+        const banner = document.createElement("div");// créer l'élément qui servira de bannière
+        const banner_text =document.createElement("p");//créer l'élément texte
+        const icon = document.createElement("i");//créer l'icône
+
+        //modifier icône
+        icon.className = "fa-solid fa-pen-to-square icon-white";
+        
+        //modifier texte de la bannière
+        banner_text.classList = "banner_text";
+        banner_text.textContent = "Mode édition";
+
+        //modifier bannière
+        banner.classList = "banner";
+
+        //rajouter élément à la bannière
+        banner.appendChild(icon)
+        banner.appendChild(banner_text);
+
+        //rajouter bannière à l'emplacement prévu
+        header.prepend(banner);
+        
+        // cacher la liste
+        const button_list = document.querySelector("#button_list"); //balise de la liste de boutons
+        button_list.style.visibility = "hidden"; 
+
+        //bouton modifier
+        const Mesprojetsline=document.getElementById("Mes_projets");
+        const button_modif = document.createElement("button");//idem
+        button_modif.textContent = "modifier";
+        button_modif.classList =  "modify_button";
+
+        Mesprojetsline.classList ="container_modify "
+       // Mesprojetsline.appendChild(button_modif);
+
+    }
+}
+
+
