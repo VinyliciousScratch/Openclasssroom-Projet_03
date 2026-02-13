@@ -152,13 +152,50 @@ async function connection_mode() {
         //bouton modifier
         const Mesprojetsline=document.getElementById("Mes_projets");
         const button_modif = document.createElement("button");//idem
-        button_modif.textContent = "modifier";
-        button_modif.classList =  "modify_button";
+        const icon_modify = document.createElement("i");//créer l'icône modifier
 
-        Mesprojetsline.classList ="container_modify "
-       // Mesprojetsline.appendChild(button_modif);
+        button_modif.textContent = "modifier"; // modifier le texte du bouton
+        button_modif.classList =  "modify_button"; // modifier la class
+
+        button_modif.addEventListener("click", function() {toggleModal();});
+
+        icon_modify.className = "fa-solid fa-pen-to-square icon-black modify_icon"; // l'icône
+
+        Mesprojetsline.classList ="project_container ";
+
+        Mesprojetsline.appendChild(icon_modify); // ajouter l'icône
+        Mesprojetsline.appendChild(button_modif); // ajouter le bouton
 
     }
 }
 
 
+  //Modale//
+    
+
+    //Page gallerie photo//
+
+    const modalcontainer = document.querySelector(".modal-container");//page entiere de la modale
+    const modaloverlay = document.querySelector(".overlay");//overlay gris-noir
+    const close_modal_btn = document.querySelector(".close_modal_btn");//le bouton pour fermer
+
+    
+    close_modal_btn.addEventListener("click", () => { //si clic sur le bouton ferme la modale
+    modalcontainer.classList.remove("active");
+    });
+        
+    modaloverlay.addEventListener("click", () => { //si clic sur l'overlay ferme la modale
+    modalcontainer.classList.remove("active");
+    });
+
+
+
+function toggleModal(){
+    modalcontainer.classList.add("active");
+}
+
+async function modal_gallery(){
+    const works_response = await fetch("http://localhost:5678/api/works"); // lier l'API
+    const card = await works_response.json()//données stockées//
+    const modal_gallery_list = document.querySelector("#modal_gallery");//balise de la liste de travaux
+}
