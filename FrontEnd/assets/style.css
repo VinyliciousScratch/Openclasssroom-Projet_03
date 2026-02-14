@@ -465,7 +465,6 @@ a:hover {
 	max-width: 420px;
 	max-height: 380px;
 	 /*overflow-x: auto; active le croll si besoin*/
-	background-color: red;
 	top: 46%;
 	left: 50%;
  	transform: translate(-50%, -50%);
@@ -478,12 +477,42 @@ a:hover {
 
 }
 
-.modal_card{
-	width: 100%;
-	max-width: 102px;
+
+#modal_gallery figure {
+    position: relative;
+    display: inline-block;
 }
 
 
+
+.modal_gallery img{
+	width: 100%;
+	max-width: 77px;
+}
+
+.delete_button{
+
+	position: absolute;
+	top: 5px;
+	right:5px;
+	border: none;
+	cursor: pointer;
+	border-radius: 5px;
+
+	height: 17px;
+	width: 17px;
+	background-color: black;
+
+	display: flex;
+    align-items: center;      
+    justify-content: center;  
+}
+
+
+.delete_button i{
+	font-size: 11px;
+	color: white;
+}
 
 .modal_bottom_line{
 	position: absolute;
@@ -497,12 +526,12 @@ a:hover {
 }
 
 
-/*.gallery {
-	width: 100%;
-	max-width: 955px;
-	display: grid;
-	grid-template-columns: 1fr 1fr 1fr;
-	grid-column-gap: 20px;
-	grid-row-gap: 20px;
-	margin: 0 auto;
-}*/
+.back_button{
+
+	font-size: 24px;
+	background: transparent;
+	border: 0;
+	cursor: pointer;
+
+
+}
