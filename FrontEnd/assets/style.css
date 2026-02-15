@@ -381,10 +381,11 @@ a:hover {
 /*Fenêtre modale*/
 
 .modal{
-	width: 100%;
+	
 	max-width: 630px;
-	height: 688px;
-	padding: 26px;
+	max-height: 670px;
+	width: 100%;
+	height: 100%;
 	background-color:#ffffff;
 	border-radius: 10px;
 	position: absolute;/*position par rapport au parent, si parent "static", position rapport par à la page */
@@ -527,11 +528,124 @@ a:hover {
 
 
 .back_button{
-
+	position: absolute;
+	top: 26px;
+	left: 26px;
 	font-size: 24px;
 	background: transparent;
 	border: 0;
 	cursor: pointer;
+}
+
+/* UPLOAD BOX*/
+
+.upload_box{
+
+	background-color: #E8F1F6;
+
+	width: 420px;
+	height: 169px;
+	border-radius: 3px;
+
+	position: absolute;
+	top: 30%;
+	left: 50%;
+ 	transform: translate(-50%, -50%);
+
+}
+
+.icon_upload{
+	color: #b0bec5;
+	font-size: 76px;
+
+	position: absolute;
+	top: 30%;
+	left: 50%;
+ 	transform: translate(-50%, -50%);
+
+}
+
+.text_upload{
+	size: 10px;
+	font-weight: 400;
+	color: #444444;
+
+	position: absolute;
+	top: 87%;
+	left: 50%;
+ 	transform: translate(-50%, -50%);
 
 
+}
+
+.upload-label{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	
+	color: #306685;
+	font-size: 14px;
+	font-weight: bold;
+
+	width: 173px;
+	height: 36px;
+	border-radius: 50px;
+	background-color: #CBD6DC;
+
+
+	position: absolute;
+	top: 69%;
+	left: 50%;
+ 	transform: translate(-50%, -50%);
+
+	cursor: pointer;
+}
+
+.hidden{
+  display: none;
+}
+
+.title-label{
+	font-size: 14px;
+	font-weight: 500;
+	position: absolute;
+	top: 200px;
+	color: #3D3D3D;
+}
+
+
+.input_title{
+
+	position: absolute;
+	height: 50px;
+	width: 420px;
+	font-size: 1.2em;
+	top: 225px;
+	border: none;
+	box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.09);
+	margin-bottom: 1em;
+	outline: none
+}
+
+.category-label{
+	font-size: 14px;
+	font-weight: 500;
+	position: absolute;
+	top: 310px;
+	color: #3D3D3D;
+}
+
+
+.category_input{
+
+	position: absolute;
+	height: 50px;
+	width: 420px;
+	font-size: 1.2em;
+	top: 335px;
+	border: none;
+	box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.09);
+	margin-bottom: 1em;
+	outline: none;
+	cursor: pointer;
 }

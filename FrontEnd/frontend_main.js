@@ -308,6 +308,99 @@ function addpicture() {
     modal.appendChild(back_button);
 
 
+    ////////////////////////formulaire/////////////////////////
+
+    //upload box//
+
+    const uploadbox = document.createElement("div");
+    const icon_upload = document.createElement("i");
+    const text_upload = document.createElement("p");
+    const text_add = document.createElement("label");
+    const input_add = document.createElement("input");
+    
+    uploadbox.classList = "upload_box";
+
+
+    //icône//
+    icon_upload.classList = "fa-duotone fa-regular fa-image icon_upload";
+    uploadbox.appendChild(icon_upload);
+
+    //texte//
+    text_upload.textContent = "jpg, png : 4mo max";
+    text_upload.classList = "text_upload";
+    uploadbox.appendChild(text_upload);
+
+    //formulaire//
+    const form_upload = document.createElement("form");
+    modal.appendChild(form_upload);
+
+
+    // + ajouter photo //
+
+    text_add.setAttribute("for", "fileUpload");
+    text_add.classList = ("upload-label");
+    text_add.textContent = "+ Ajouter photo";
+
+    input_add.type ="file";
+    input_add.id = "fileUpload";
+    input_add.accept = ".jpg,.png"; 
+    input_add.classList = "hidden";
+
+    form_upload.appendChild(input_add);
+    form_upload.appendChild(text_add);
+
+    // Titre de l'image //
+   
+    const title_label = document.createElement("label");
+    const input_title = document.createElement("input");
+    
+    title_label.setAttribute("for", "titleInput");
+    title_label.textContent = "Titre :";
+    title_label.classList ="title-label"
+
+    input_title.type = "text";
+    input_title.id ="titleInput";
+    input_title.classList = "input_title";
+
+    form_upload.appendChild(title_label);
+    form_upload.appendChild(input_title);
+
+    // catégorie de l'image //
+
+    const category_label = document.createElement("label");
+    const category_input = document.createElement("input");
+    const category_select = document.createElement("select");
+
+    category_label.setAttribute("for", "categoryInput");
+    category_label.textContent = "Catégorie :";
+    category_label.classList ="category-label";
+
+    category_input.type = "text";
+    category_input.classList ="category_input";
+
+    category_select.classList = "categor_select";
+
+
+
+    form_upload.appendChild(category_input);
+    form_upload.appendChild(category_label);
+
+    
+
+
+
+
+
+    uploadbox.appendChild(form_upload);
+
+    modal.appendChild(uploadbox);
+
+
+
+
+
+
+
 
 
 }
