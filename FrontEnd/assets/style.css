@@ -439,7 +439,7 @@ a:hover {
 	margin-top: 10px;
 }
 
-.add_picture{
+.central_button{
 	position: absolute;
 	max-height: 36px;
 	max-width: 237px;
@@ -466,7 +466,7 @@ a:hover {
 	max-width: 420px;
 	max-height: 380px;
 	 /*overflow-x: auto; active le croll si besoin*/
-	top: 46%;
+	top: 50%;
 	left: 50%;
  	transform: translate(-50%, -50%);
 
@@ -548,7 +548,7 @@ a:hover {
 	border-radius: 3px;
 
 	position: absolute;
-	top: 30%;
+	top: 34%;
 	left: 50%;
  	transform: translate(-50%, -50%);
 
@@ -594,7 +594,7 @@ a:hover {
 
 
 	position: absolute;
-	top: 69%;
+	top: 39%;
 	left: 50%;
  	transform: translate(-50%, -50%);
 
@@ -606,46 +606,63 @@ a:hover {
 }
 
 .title-label{
+	position: absolute;
+	top: 50%;
+	left: 105px;
 	font-size: 14px;
 	font-weight: 500;
 	position: absolute;
-	top: 200px;
 	color: #3D3D3D;
+	font-family: 'Work Sans'
 }
 
 
 .input_title{
 
 	position: absolute;
+	top: 54%;
+	left: 105px;
 	height: 50px;
-	width: 420px;
+	width: 100%;
+	max-width: 420px;
 	font-size: 1.2em;
-	top: 225px;
 	border: none;
 	box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.09);
 	margin-bottom: 1em;
-	outline: none
+	outline: none;
+	color :#444444;
+	font-size: 14px;
+	padding-left: 16px;
+	font-family: 'Work Sans';
+	box-sizing: border-box;
 }
 
 .category-label{
 	font-size: 14px;
 	font-weight: 500;
 	position: absolute;
-	top: 310px;
+	top: 66%;
+	left: 105px;
 	color: #3D3D3D;
+	font-family: 'Work Sans'
 }
 
 
 .category_input{
 
 	position: absolute;
+	top: 70%;
+	left: 105px;
 	height: 50px;
 	width: 420px;
 	font-size: 1.2em;
-	top: 335px;
 	border: none;
 	box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.09);
 	margin-bottom: 1em;
 	outline: none;
 	cursor: pointer;
+	color :#444444;
+	font-size: 14px;
+	padding-left: 16px;
+	font-family: 'Work Sans'
 }

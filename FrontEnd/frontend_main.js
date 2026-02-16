@@ -78,6 +78,13 @@ async function button_filter(){
 }
 
 
+function desactiverBoutons() {
+    document.querySelectorAll(".button_filter").forEach(btn => {
+        btn.classList.remove("active");
+    });
+}
+
+
 
 function login_link(event){
         event.preventDefault();
@@ -100,11 +107,6 @@ function login_link(event){
 
 
 
-function desactiverBoutons() {
-    document.querySelectorAll(".button_filter").forEach(btn => {
-        btn.classList.remove("active");
-    });
-}
 
 
 async function connection_mode() {
@@ -179,30 +181,58 @@ async function connection_mode() {
     const close_modal_btn = document.querySelector(".close_modal_btn");                  //le bouton pour fermer
     const modal = document.querySelector(".modal");                                      //la fenetre
     const h1_modal = document.querySelector(".modal h1")
-
     
     close_modal_btn.addEventListener("click", () => {                                    //si clic sur le bouton ferme la modale
     modalcontainer.classList.remove("active");
+    close_modal();
     });
         
     modaloverlay.addEventListener("click", () => {                                       //si clic sur l'overlay ferme la modale
     modalcontainer.classList.remove("active");
+    close_modal();
     });
 
+    // bouton ajouter
+    const addpicturebtn = document.getElementById("addpicturebtn");
+    addpicturebtn.addEventListener("click", function(){ addpicture();});
+    addpicturebtn.textContent = "Ajouter une photo";
 
+    // bouton valider
+    const validatebtn = document.getElementById("validatebtn");
+    validatebtn.classList.add("hidden");
+    validatebtn.addEventListener("click", function(){validatebtn.classList.add("hidden");}) // vers la fonction "valider"
+    validatebtn.textContent = "Valider";
 
+    //formulaire//
+
+    const addpictureForm =document.getElementById("addpictureForm");
+    addpictureForm.classList.add("hidden");
+
+    //bouton retour//
+    const back_button = document.getElementById("back_button");
+    back_button.classList.add("hidden");
+    back_button.addEventListener("click", function(){ modal_gallery();
+    back_button.classList.add("hidden");
+    addpictureForm.remove();
+    });
+
+    //Catégories
+
+    load_categories();
+    
 function toggleModal(){
     modalcontainer.classList.add("active");                                              // fait apparaître la modale
 }
-
-
 
 async function modal_gallery(){
     const works_response = await fetch("http://localhost:5678/api/works"); 
     const card = await works_response.json()
     
-    //créer la galerie
+    //apparaitre "ajouter"
+    validatebtn.classList.add("hidden");
+    addpicturebtn.classList.remove("hidden");
 
+    //créer la galerie
 
     const modal_bottom_line = document.querySelector("modal_bottom_line");               // selectionne la barre du bas comme référence
     const modal_gallery_list = document.createElement("div");                            
@@ -211,18 +241,10 @@ async function modal_gallery(){
 
     modal.insertBefore(modal_gallery_list, modal_bottom_line);                           // insère avant la barre
 
-
-
-    
      //changer le titre
     
     const modal_title  = document.querySelector(".modal h1"); // titre de la fenêtre " galerie"
     modal_title.textContent = "Galerie photo";//Rajouter le titre
-
-    // bouton ajouter
-    const addpicturebtn = document.querySelector(".add_picture");
-    addpicturebtn.addEventListener("click", function(){ addpicture();})
-    addpicturebtn.textContent = "Ajouter une photo";
 
     //supprime tout le contenu de la liste
     modal_gallery_list.innerHTML = "";  
@@ -253,153 +275,61 @@ async function delete_card() {
     console.log("carte supprimer")
 }
 
-
-
-//bouton ajouter
-
-
-
-
 //Page ajouter//
 
-
 function addpicture() {
+    console.log("add_picture");
 
     //Retirer la gallery
 
     const modal_gallery_list = document.querySelector("#modal_gallery");//balise de la liste de travaux
     if (modal_gallery_list) modal_gallery_list.remove();
 
-    
+    //Bouton valider
+    addpicturebtn.classList.add("hidden")
+    validatebtn.classList.remove("hidden");
+
     //changer le titre
     
     const modal_title  = document.querySelector(".modal h1");
     modal_title.textContent = "Ajout photo";
 
-    // bouton ajouter
-    const addpicturebtn = document.querySelector(".add_picture");
-    addpicturebtn.addEventListener("click", function(){;}) // vers la fonction "valider"
-    addpicturebtn.textContent = "Valider";
-
-    //supprimer ancien bouton retour
-    
-    const old_back_button = document.querySelector(".back_button");
-    if (old_back_button) old_back_button.remove();
+    //afficher le formulaire
+    modal.appendChild(addpictureForm);
+    addpictureForm.classList.remove("hidden");
 
     //bouton retour
-    const back_button = document.createElement("button");
-    const back_icon = document.createElement("i");
-
-        //---icône--//
-
-    back_icon.className = "fa-solid fa-arrow-left";
-    back_button.appendChild(back_icon);
-
-        //--Chemin retour--//
-
-    back_button.addEventListener("click", function(){ modal_gallery();back_button.remove();});
-
-        //--Class bouton--//
-
-    back_button.classList = "back_button";   
-
-        //--rajouter le bouton--//
-
-    modal.appendChild(back_button);
-
-
-    ////////////////////////formulaire/////////////////////////
-
-    //upload box//
-
-    const uploadbox = document.createElement("div");
-    const icon_upload = document.createElement("i");
-    const text_upload = document.createElement("p");
-    const text_add = document.createElement("label");
-    const input_add = document.createElement("input");
     
-    uploadbox.classList = "upload_box";
+    back_button.classList.remove("hidden");
 
 
-    //icône//
-    icon_upload.classList = "fa-duotone fa-regular fa-image icon_upload";
-    uploadbox.appendChild(icon_upload);
+}
+  
+function close_modal(){                                                                  ///Fermer la modale///
 
-    //texte//
-    text_upload.textContent = "jpg, png : 4mo max";
-    text_upload.classList = "text_upload";
-    uploadbox.appendChild(text_upload);
+    const modal_gallery_list = document.querySelector("#modal_gallery");
 
-    //formulaire//
-    const form_upload = document.createElement("form");
-    modal.appendChild(form_upload);
+    if  (modal_gallery_list) modal_gallery_list.remove();
 
+    if (addpictureForm) addpictureForm.remove();
 
-    // + ajouter photo //
+    back_button.classList.add("hidden");
 
-    text_add.setAttribute("for", "fileUpload");
-    text_add.classList = ("upload-label");
-    text_add.textContent = "+ Ajouter photo";
+}
 
-    input_add.type ="file";
-    input_add.id = "fileUpload";
-    input_add.accept = ".jpg,.png"; 
-    input_add.classList = "hidden";
+async function load_categories(){
+    const categories_response = await fetch("http://localhost:5678/api/categories");
+    const categories_list = await categories_response.json();
 
-    form_upload.appendChild(input_add);
-    form_upload.appendChild(text_add);
+    const select = document.getElementById("categoryInput");
 
-    // Titre de l'image //
-   
-    const title_label = document.createElement("label");
-    const input_title = document.createElement("input");
-    
-    title_label.setAttribute("for", "titleInput");
-    title_label.textContent = "Titre :";
-    title_label.classList ="title-label"
+    categories_list.forEach(function(category){
+        const option = document.createElement("option");
+        option.value = category.id;
+        option.textContent =category.name;
+        select.appendChild(option);
 
-    input_title.type = "text";
-    input_title.id ="titleInput";
-    input_title.classList = "input_title";
-
-    form_upload.appendChild(title_label);
-    form_upload.appendChild(input_title);
-
-    // catégorie de l'image //
-
-    const category_label = document.createElement("label");
-    const category_input = document.createElement("input");
-    const category_select = document.createElement("select");
-
-    category_label.setAttribute("for", "categoryInput");
-    category_label.textContent = "Catégorie :";
-    category_label.classList ="category-label";
-
-    category_input.type = "text";
-    category_input.classList ="category_input";
-
-    category_select.classList = "categor_select";
-
-
-
-    form_upload.appendChild(category_input);
-    form_upload.appendChild(category_label);
-
-    
-
-
-
-
-
-    uploadbox.appendChild(form_upload);
-
-    modal.appendChild(uploadbox);
-
-
-
-
-
-
+    })
 
 
 

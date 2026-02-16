@@ -69,17 +69,39 @@
 		</ul>
 	</nav>
 </footer> 
+
 <div class = "modal-container">
 	<div class = "overlay" ></div>
 	<div class ="modal">
+		<button class = "back_button" id = "back_button"><i class="fa-solid fa-arrow-left"></i></button>
 		<button class = "close_modal_btn keep"><i class="fa-solid fa-xmark"></i></button>
 		<h1></h1>
 	
 		<div class = "modal_bottom_line"></div>
-		<button class ="add_picture"></button>
+		<button class ="central_button" id="addpicturebtn"></button>
+		<button class ="central_button" id="validatebtn"></button>
+
 	</div>
 	
 </div>
+
+<form action="#" method ="post" id = "addpictureForm" onsubmit="return false;">
+	<div class="upload_box">
+		<i class = "fa-duotone fa-regular fa-image icon_upload"></i>
+		<p class ="text_upload">jpg, png : 4mo max</p>
+	</div>
+	<label class="upload-label" for="fileUpload">+ Ajouter photo</label>
+	<input type="file" name="fileUpload" id="fileUpload" accept=".jpg,.png" class="hidden">
+
+	<label class="title-label" for= "titleInput">Titre</label>
+	<input type="text" name="titleInput" id="titleInput" class="input_title">
+
+	<label class="category-label" for="categoryInput">Catégorie</label>
+	<select name="categoryInput" id="categoryInput" class="category_input">
+
+	</select>
+</form>
+
 
 </body>
 </html>
