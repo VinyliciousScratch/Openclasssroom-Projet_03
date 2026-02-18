@@ -101,13 +101,7 @@ function login_link(event){
     
     }
     
-
-
-
-
-
-
-
+///////////////////////////////CONNECTION///////////////////////////////////////////////
 
 async function connection_mode() {
     const token = localStorage.getItem("token"); //donne la valeur dans le répertoire
@@ -183,12 +177,10 @@ async function connection_mode() {
     const h1_modal = document.querySelector(".modal h1")
     
     close_modal_btn.addEventListener("click", () => {                                    //si clic sur le bouton ferme la modale
-    modalcontainer.classList.remove("active");
     close_modal();
     });
         
     modaloverlay.addEventListener("click", () => {                                       //si clic sur l'overlay ferme la modale
-    modalcontainer.classList.remove("active");
     close_modal();
     });
 
@@ -200,7 +192,8 @@ async function connection_mode() {
     // bouton valider
     const validatebtn = document.getElementById("validatebtn");
     validatebtn.classList.add("hidden");
-    validatebtn.addEventListener("click", function(){validatebtn.classList.add("hidden");}) // vers la fonction "valider"
+    validatebtn.addEventListener("click", function(){}) // vers la fonction "valider"
+    validatebtn.classList.add("notfull");
     validatebtn.textContent = "Valider";
 
     //formulaire//
@@ -232,10 +225,14 @@ async function modal_gallery(){
     validatebtn.classList.add("hidden");
     addpicturebtn.classList.remove("hidden");
 
+    // supprimer la galerie en cours
+
+    if (document.querySelector("#modal_gallery")) document.querySelector("#modal_gallery").remove();
+
     //créer la galerie
 
     const modal_bottom_line = document.querySelector("modal_bottom_line");               // selectionne la barre du bas comme référence
-    const modal_gallery_list = document.createElement("div");                            
+    const modal_gallery_list = document.createElement("div");
     modal_gallery_list.classList ="modal_gallery";                                       
     modal_gallery_list.id ="modal_gallery";                                             
 
@@ -259,20 +256,45 @@ async function modal_gallery(){
         WorkimageElement.alt = card[i].title;//alt de l'image                 
 
         delete_button.classList.add("delete_button");
-        delete_button.addEventListener("click", function() {delete_card();});
+        delete_button.id = card[i].id
+        delete_button.addEventListener("click", function() {delete_card(delete_button.id);});
         icon.className = "fa-solid fa-trash-can";
 
         
-        WorkfigureElement.appendChild(WorkimageElement);//les éléments sont rajoutés dans l'élément plus grand qui est le "figure"
-        delete_button.appendChild(icon);//ajoute l'icone de "poubelle" au bouton
-        WorkfigureElement.appendChild(delete_button); //le bouton à la carte
+        WorkfigureElement.appendChild(WorkimageElement);                                 //les éléments sont rajoutés dans l'élément plus grand qui est le "figure"
+        delete_button.appendChild(icon);                                                 //ajoute l'icone de "poubelle" au bouton
+        WorkfigureElement.appendChild(delete_button);                                    //le bouton à la carte
 
-        modal_gallery_list.appendChild(WorkfigureElement);// on rajoute le "figure"
+        modal_gallery_list.appendChild(WorkfigureElement);                               // on rajoute le "figure"
     }
 }
 
-async function delete_card() {
-    console.log("carte supprimer")
+async function delete_card(delete_button) {
+    console.log(delete_button);
+    
+    const token =  localStorage.getItem("token"); 
+    const send = await fetch(`http://localhost:5678/api/works/${delete_button}`,{        // Dans le cas de "DELETE" l'id est contenu dans le lien fetch
+        method:"DELETE",                                                                 //interaction avec le serveur
+        headers: {"Authorization": `Bearer ${token}`}
+    });
+
+    
+    console.log("Réponse serveur :", send.status);
+
+    if(send.status === 204 ||send.status === 200){ //Image supprimer
+        get_card(0)
+        modal_gallery()
+        console.log("élément supprimée");
+    }
+
+    if(send.status === 401){ 
+        console.log("non autorisé");
+    }
+
+    if(send.status === 500){ 
+        console.log("comportement inattendu");
+    }
+
 }
 
 //Page ajouter//
@@ -280,7 +302,7 @@ async function delete_card() {
 function addpicture() {
     console.log("add_picture");
 
-    //Retirer la gallery
+    //Retirer la galerie
 
     const modal_gallery_list = document.querySelector("#modal_gallery");//balise de la liste de travaux
     if (modal_gallery_list) modal_gallery_list.remove();
@@ -309,15 +331,19 @@ function close_modal(){                                                         
 
     const modal_gallery_list = document.querySelector("#modal_gallery");
 
+    modalcontainer.classList.remove("active");                                           // retire le container
+    reset_form();                                                                        // appelle la fonction pour nettoyer le formulaire
+
     if  (modal_gallery_list) modal_gallery_list.remove();
 
     if (addpictureForm) addpictureForm.remove();
 
     back_button.classList.add("hidden");
+    uploadbtn.classList.remove("opacity");
 
 }
 
-async function load_categories(){
+async function load_categories(){                                                        // Catégories récupérées dynamiquement
     const categories_response = await fetch("http://localhost:5678/api/categories");
     const categories_list = await categories_response.json();
 
@@ -333,4 +359,121 @@ async function load_categories(){
 
 
 
+}
+//////////////////////////////Envoyer//////////////////////////////
+
+async function send_new_work(event){
+    event.preventDefault(); 
+    const token =  localStorage.getItem("token"); 
+    const formulaire = document.getElementById("addpictureForm");
+    const formData = new FormData(formulaire);                                           // Créer un "formdata"
+
+    for (let [key, value] of formData.entries()) {
+        if (!value || (value instanceof File && value.size === 0)) {
+            alert(`La clé "${key}" est vide !`);
+            return;
+        }
+    }
+    const send = await fetch("http://localhost:5678/api/works",{                         // envoyer
+    method:"POST", 
+    headers: {"Authorization": `Bearer ${token}`},
+    body: formData
+
+    });
+    validatebtn.classList.add("notfull");                                                //formulaire vide remettre le bouton en gris
+    get_card(0);
+    
+
+    // Réponses en cas d'erreurs //
+    console.log(send.status);
+
+    if(send.status === 201){ 
+        console.log("élément créer");
+    }
+
+    if(send.status === 400){ 
+        console.log("requête invalide");
+        alert("requête invalide");
+    }
+
+    if(send.status === 401){ 
+        console.log("non autorisé");
+        alert("non autorisé");
+    }
+
+    if(send.status === 500){ 
+        console.log("comportement inattendu");
+        alert("comportement inattendu");
+    }
+
+    close_modal();                                                                            
+
+}
+
+//////////////////////////Preview Image///////////////////////////////////////////
+
+const fileInput = document.getElementById("fileUpload");
+const imagePreview = document.getElementById("imgPreview");
+const uploadbtn = document.getElementById("upload-btn");
+const allowedTypes = ["image/jpeg","image/png"];
+
+
+fileInput.addEventListener('change', function(){
+    const file = fileInput.files[0];  
+    const maxSize = 4 * 1024 * 1024;                                                      // 1024 *1024 pour 1Mo -  1Mo *4 pour 4Mo
+    
+    
+    
+    if(!allowedTypes.includes(file.type)){                                               //includes renvoie une valeur bool du tableaus
+        fileInput.value = "";
+        alert("Format de fichier non supporté. Veuillez utiliser un JPG, PNG");
+    }                                                                    
+    
+    
+    if(file.size > maxSize) {                                                           
+        fileInput.value = "";                                                            //efface l'image de l'input
+        alert("L’image est trop volumineuse");
+        return;
+    }
+    
+
+    if (file){                                                                           //pour éviter le undefined si aucun fichier
+        const imageUrl =URL.createObjectURL(file);                                       // créer URL temporaire , cible le fichier sur le pc
+        imagePreview.src =imageUrl;
+        imagePreview.classList.add("active");
+        uploadbtn.classList.add("opacity");
+    }                                       
+
+    formulaire_verification()                                                            
+
+})
+ ///////////////////////////Nettoyage du formulaire///////////////////////////////////
+function reset_form(){                                                                   //Nettoyage du formulaire
+    const formulaire = document.getElementById("addpictureForm");
+    if(formulaire){formulaire.reset()};
+    imagePreview.src="";
+    imagePreview.classList.remove("active");
+    uploadbtn.classList.remove("opacity");
+
+}
+
+////////visuel bouton valider du formulaire///////////////////
+
+const titleInputadd = document.getElementById("titleInput");
+
+titleInputadd.addEventListener('input', function(){formulaire_verification()});          //appeler à chaque frappe
+
+function formulaire_verification(){
+    
+    const formulaire = document.getElementById("addpictureForm");
+    const formData = new FormData(formulaire);                                           
+  
+    for (let [key, value] of formData.entries()) {
+        if (!value || (value instanceof File && value.size === 0)) {                     // vérifie si la valeur des clés est vide ou si aucun fichier n'est sélectionné
+            validatebtn.classList.add("notfull");                                        //btn gris gardé
+            return;
+        }
+    }
+    console.log("Formulaire prêt");
+    validatebtn.classList.remove("notfull");                                             //btn vert
 }

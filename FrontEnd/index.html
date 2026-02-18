@@ -79,27 +79,28 @@
 	
 		<div class = "modal_bottom_line"></div>
 		<button class ="central_button" id="addpicturebtn"></button>
-		<button class ="central_button" id="validatebtn"></button>
-
 	</div>
 	
 </div>
 
-<form action="#" method ="post" id = "addpictureForm" onsubmit="return false;">
+<form action="#" method ="post" id = "addpictureForm" onsubmit="send_new_work(event)">
 	<div class="upload_box">
 		<i class = "fa-duotone fa-regular fa-image icon_upload"></i>
 		<p class ="text_upload">jpg, png : 4mo max</p>
+		<img id = "imgPreview" alt= "preview_image" class="preview_image">
 	</div>
-	<label class="upload-label" for="fileUpload">+ Ajouter photo</label>
-	<input type="file" name="fileUpload" id="fileUpload" accept=".jpg,.png" class="hidden">
+	<label class="upload-label" for="fileUpload" id="upload-btn">+ Ajouter photo</label>
+	<input type="file" name="image" id="fileUpload" accept=".jpg,.png" class="hidden">
 
 	<label class="title-label" for= "titleInput">Titre</label>
-	<input type="text" name="titleInput" id="titleInput" class="input_title">
+	<input type="text" name="title" id="titleInput" class="input_title">
 
 	<label class="category-label" for="categoryInput">Catégorie</label>
-	<select name="categoryInput" id="categoryInput" class="category_input">
-
+	<select name="category" id="categoryInput" class="category_input">
 	</select>
+
+	<input type="submit" value="Valider" class="validate_button" id="validatebtn">
+
 </form>
 
 
